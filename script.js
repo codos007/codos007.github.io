@@ -33,6 +33,23 @@ document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const success = form.querySelector(".form-success");
-  success.textContent = "Thank you — your response has been received.";
+  const formData = new FormData(form);
+  const name = formData.get("name");
+  const attendance = formData.get("attendance");
+  const guests = formData.get("guests");
+  const message = formData.get("message") || "";
+  const subject = `Wedding RSVP - ${name}`;
+  const body = [
+    `Guest name: ${name}`,
+    `Attendance: ${attendance}`,
+    `Number of guests: ${guests}`,
+    "",
+    "A note for the couple:",
+    message,
+  ].join("\n");
+  const mailto = `mailto:jewellweddingrsvp2027@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailto;
+  success.textContent = "Please send the prepared RSVP email in your email application.";
   form.reset();
 });
